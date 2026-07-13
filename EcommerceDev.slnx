@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EcommerceDev.API/EcommerceDev.API.csproj" Id="27cb3816-09e0-4ad6-a5ac-a50f2f99e0da" />
+    <Project Path="src/EcommerceDev.Application/EcommerceDev.Application.csproj" Id="29ff0fe4-9a52-43df-80ba-f109f685562a" />
+    <Project Path="src/EcommerceDev.Core/EcommerceDev.Core.csproj" Id="5e584eac-41be-461e-b9f6-0827ac51ecdb" />
+    <Project Path="src/EcommerceDev.Infrastructure/EcommerceDev.Infrastructure.csproj" Id="080ddfe0-98f9-4e55-ba77-b7bc86926c13" />
+  </Folder>
+  <Folder Name="/tests/" />
+</Solution>
