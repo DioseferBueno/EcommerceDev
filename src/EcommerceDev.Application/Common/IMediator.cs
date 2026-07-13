@@ -4,4 +4,5 @@
     {
         Task<TResponse> DispatchAsync<TRequest, TResponse>(TRequest request);
     }
+
 }
