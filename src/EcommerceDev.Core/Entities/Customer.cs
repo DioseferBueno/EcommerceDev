@@ -21,6 +21,8 @@ namespace EcommerceDev.Core.Entities
         public DateTime BirthDate { get; set; }
         public string Document { get; set; }
         public List<CustomerAddress> Addresses { get; set; }
+        public List<Order> Orders { get; set; }
+        public List<OrderProductReview> Reviews { get; set; }
 
     }
 }
