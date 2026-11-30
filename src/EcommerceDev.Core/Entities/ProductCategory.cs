@@ -11,5 +11,6 @@
 
         public string Name { get; set; }
         public string Subcategory { get; set; }
+        public List<Product> Products { get; set; } = [];
     }
 }

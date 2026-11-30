@@ -23,5 +23,7 @@ namespace EcommerceDev.Core.Entities
         public int Quantity { get; set; }
         public Guid IdCategory { get; set; }
         public ProductCategory Category { get; set; }
+        public List<ProductImage> Images { get; set; } = [];
+        
     }
 }

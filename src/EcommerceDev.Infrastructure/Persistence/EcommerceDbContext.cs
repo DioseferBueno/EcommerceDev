@@ -15,7 +15,7 @@ namespace EcommerceDev.Infrastructure.Persistence
         public DbSet<CustomerAddress> CustomerAddresses { get; set; }
         public DbSet<Order> Orders { get; set; }
         public DbSet<OrderItem> OrderItems { get; set; }
-        public DbSet<OrderProductReview> OrderProductReviews { get; set; }
+        public DbSet<OrderItemReview> OrderProductReviews { get; set; }
         public DbSet<OrderUpdate> OrderUpdates { get; set; }
         public DbSet<Product> Products { get; set; }
         public DbSet<ProductCategory> ProductCategories { get; set; }
@@ -33,11 +33,11 @@ namespace EcommerceDev.Infrastructure.Persistence
                 .OnDelete(DeleteBehavior.Restrict);
 
                 e.HasMany(c => c.Orders)
-                .WithOne(o=> o.Customer)
-                .HasForeignKey(o => o.IdCustomer) 
+                .WithOne(o => o.Customer)
+                .HasForeignKey(o => o.IdCustomer)
                 .OnDelete(DeleteBehavior.Restrict);
 
-                e.HasMany(c=> c.Reviews)
+                e.HasMany(c => c.Reviews)
                 .WithOne(r => r.Customer)
                 .HasForeignKey(r => r.IdCustomer)
                 .OnDelete(DeleteBehavior.Restrict);
@@ -51,32 +51,72 @@ namespace EcommerceDev.Infrastructure.Persistence
 
             builder.Entity<Order>(e =>
             {
-                e.HasKey(c => c.Id);
+                e.HasKey(o => o.Id);
+
+                e.HasOne(o => o.DeliveryAddress)
+                 .WithMany()
+                 .HasForeignKey(o => o.DeliveryAddressId)
+                 .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasMany(o => o.Items)
+                    .WithOne()
+                    .HasForeignKey(i => i.IdOrder)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasMany(o => o.Updates)
+                    .WithOne()
+                    .HasForeignKey(u => u.IdOrder)
+                    .OnDelete(DeleteBehavior.Restrict);
             });
 
             builder.Entity<OrderItem>(e =>
             {
-                e.HasKey(c => c.Id);
+                e.HasKey(i => i.Id);
+
+               e.HasOne(oi => oi.Review)
+                .WithOne(opr => opr.OrderItem)
+                .HasForeignKey<OrderItemReview>(opr => opr.IdOrderItem)
+                .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasOne(oi => oi.Product)
+                .WithMany()
+                .HasForeignKey(oi => oi.IdProduct)
+                .OnDelete(DeleteBehavior.Restrict);
             });
 
-            builder.Entity<OrderProductReview>(e =>
+            builder.Entity<OrderItemReview>(e =>
             {
                 e.HasKey(c => c.Id);
             });
 
             builder.Entity<OrderUpdate>(e =>
             {
-                e.HasKey(c => c.Id);
+                e.HasKey(u => u.Id);
+
+                e.Property(u => u.Description)
+                    .IsRequired()
+                    .HasMaxLength(500);
             });
 
             builder.Entity<Product>(e =>
             {
                 e.HasKey(c => c.Id);
+
+                e.HasMany(p => p.Images)
+                .WithOne()
+                .HasForeignKey(pi => pi.IdProduct)
+                .OnDelete(DeleteBehavior.Restrict);
+
             });
 
             builder.Entity<ProductCategory>(e =>
             {
                 e.HasKey(c => c.Id);
+
+                e.HasMany(c => c.Products)
+                .WithOne(p => p.Category)
+                .HasForeignKey(p => p.IdCategory)
+                .OnDelete(DeleteBehavior.Restrict);
             });
 
             builder.Entity<ProductImage>(e =>
